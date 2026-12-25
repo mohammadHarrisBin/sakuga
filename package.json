@@ -1,0 +1,41 @@
+{
+  "name": "sakuga",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sakuga — a legal streaming home for indie anime.",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "tsx scripts/seed.ts",
+    "generate:demo-videos": "node scripts/generate-demo-videos.mjs"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/noto-sans-jp": "^5.3.2",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^13.2.0",
+    "lucide-react": "^0.468.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "ffmpeg-static": "^5.2.0",
+    "postcss": "^8.4.49",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

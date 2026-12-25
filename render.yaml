@@ -1,0 +1,25 @@
+# Render Blueprint for the free Sakuga demo.
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo -> Apply.
+# The free plan has an ephemeral disk and no persistent storage: the database is
+# re-seeded on every start (see startCommand) and uploaded files are temporary.
+services:
+  - type: web
+    name: sakuga
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run seed && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "true"
+      - key: VIDEO_STORAGE
+        value: local
+      - key: MAIL_PROVIDER
+        value: log
+      - key: PAYOUTS_ENABLED
+        value: "false"

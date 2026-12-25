@@ -8,8 +8,9 @@ import "@fontsource/manrope/800.css";
 import "@fontsource/noto-sans-jp/500.css";
 import "@fontsource/noto-sans-jp/700.css";
 import "./globals.css";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, demoMode } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
+import DemoBanner from "@/components/DemoBanner";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
 const defaultTitle = `${SITE_NAME} — Indie anime, legally streamed`;
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className="min-h-screen antialiased">
+        {demoMode() && <DemoBanner />}
         {children}
         <ServiceWorkerRegister />
       </body>

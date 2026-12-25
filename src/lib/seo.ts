@@ -6,7 +6,9 @@ export const DEFAULT_OG_IMAGE = "/api/og/site";
 
 /** Public site origin without a trailing slash. Set NEXT_PUBLIC_SITE_URL in production. */
 export function siteUrl(): string {
-  const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  const configured = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  // Render sets RENDER_EXTERNAL_URL on every web service at runtime.
+  const raw = configured || (process.env.RENDER_EXTERNAL_URL ?? "").trim();
   if (!raw) return DEFAULT_SITE_URL;
   try {
     return new URL(raw).origin + new URL(raw).pathname.replace(/\/+$/, "");

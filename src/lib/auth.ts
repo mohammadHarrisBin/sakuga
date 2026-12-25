@@ -47,7 +47,9 @@ function sessionCookieOptions() {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://"),
+    secure:
+      (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://") ||
+      (process.env.RENDER_EXTERNAL_URL ?? "").startsWith("https://"),
     path: "/",
     maxAge: SESSION_DAYS * 24 * 60 * 60,
   };

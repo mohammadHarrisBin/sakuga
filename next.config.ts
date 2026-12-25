@@ -5,10 +5,10 @@ import type { NextConfig } from "next";
 // NEXT_PUBLIC_SITE_URL and a comma-separated ALLOWED_ORIGINS list.
 function allowedActionOrigins(): string[] {
   const hosts = new Set<string>(["localhost:3000", "127.0.0.1:3000"]);
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
-  if (siteUrl) {
+  for (const candidate of [(process.env.NEXT_PUBLIC_SITE_URL ?? "").trim(), (process.env.RENDER_EXTERNAL_URL ?? "").trim()]) {
+    if (!candidate) continue;
     try {
-      hosts.add(new URL(siteUrl).host);
+      hosts.add(new URL(candidate).host);
     } catch {
       // Ignore malformed URLs; auth will fail loudly elsewhere instead.
     }

@@ -6,6 +6,11 @@ export const SUPPORT_EMAIL = "support@sakuga.example";
 export const SITE_DESCRIPTION =
   "Sakuga is a legal streaming home for indie anime. Creators upload their own episodes, set their own price, and keep the lion's share of every sale.";
 
+/** True when the deployment is a public demo. Shows the demo banner. Set DEMO_MODE=true. */
+export function demoMode(): boolean {
+  return (process.env.DEMO_MODE ?? "").trim().toLowerCase() === "true";
+}
+
 export const PLATFORM_FEE_RATE = 12;
 export const MAX_EPISODE_SECONDS = 25 * 60;
 export const MIN_PRICE_CENTS = 99;

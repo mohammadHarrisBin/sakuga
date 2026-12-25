@@ -28,7 +28,7 @@ export default function DemoAccounts({ accounts }: { accounts: readonly DemoAcco
         <Sparkles className="h-3.5 w-3.5 text-fuchsia-300" aria-hidden="true" /> Demo accounts
       </p>
       <p className="mt-1.5 px-0.5 text-[11px] leading-relaxed text-white/40">
-        Seeded for local testing. Pick an account to fill the form. Do not reuse these passwords in production.
+        Demo accounts with sample data. Pick one to fill the form. Do not reuse these passwords in production.
       </p>
       <ul className="mt-3 grid gap-2">
         {accounts.map((account) => {

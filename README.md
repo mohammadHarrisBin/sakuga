@@ -8,6 +8,22 @@ Sakuga is a working web app: a public streaming site, a creator studio, a checko
 
 > **Status:** working demo, not launched yet. All shows, clips, sales and logins are seed data. Checkout runs in test mode until Stripe keys are added. Creator payouts are not automated. The legal pages are drafts and need review. Details are in [Status and limits](#status-and-limits).
 
+## Live demo on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/mohammadHarrisBin/sakuga)
+
+**The demo is not deployed yet.** Click **Deploy to Render** to create a free Render web service from this repo. Render reads [`render.yaml`](render.yaml), builds the site, and starts it. You need a Render account; no other accounts or keys are needed. Render then shows the public `https://….onrender.com` link in the dashboard.
+
+What you get:
+
+- **Demo mode on.** `DEMO_MODE=true` adds a banner to every page: "Live demo. This is a demo site. Shows, clips, sales and logins are sample data. Payments are simulated and no card is charged."
+- **Demo data.** The 4 shows, 15 episodes, sample clips, seeded sales and the three demo logins below are created at every start (`npm run seed` runs before `npm start`).
+- **Simulated payments.** There are no Stripe, Bunny, mail or payout keys. Checkout stays in test mode and records a simulated purchase. The admin, creator studio and library work.
+- **Free plan limits.** The free service has no persistent disk. New accounts, uploads and purchases are lost when the service restarts, redeploys, or sleeps after 15 minutes without traffic. The first visit after a sleep can take about a minute. The database is re-seeded on the next start, so the demo catalog always comes back.
+- **Site URL.** Render sets `RENDER_EXTERNAL_URL`; the app uses it for canonical links, the sitemap and Secure cookies when `NEXT_PUBLIC_SITE_URL` is empty.
+
+For a server with a persistent disk and real keys, see [docs/DEPLOY.md](docs/DEPLOY.md) and [Status and limits](#status-and-limits).
+
 ## What is inside
 
 | Part | Where it lives |
@@ -110,7 +126,8 @@ Everything works with zero variables set. Copy `.env.example` to `.env.local` on
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public URL for canonical links, share links, Stripe returns and `Secure` cookies. Defaults to `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Public URL for canonical links, share links, Stripe returns and `Secure` cookies. Defaults to `RENDER_EXTERNAL_URL` when Render sets it, then `http://localhost:3000`. |
+| `DEMO_MODE` | `true` shows the "Live demo" banner on every page and says that payments are simulated. The Render blueprint sets it. Leave empty for a normal install. |
 | `ALLOWED_ORIGINS` | Extra hostnames allowed to submit forms when a proxy changes the host. |
 | `DATABASE_PATH` | SQLite file path. Defaults to `./data/sakuga.db`. |
 | `ADMIN_EMAILS` | Comma-separated emails that get the admin role. |
@@ -160,6 +177,7 @@ screenshots/                 Captures from earlier build rounds
 - [ ] Automated creator payouts (Stripe Connect or PayPal). Today the ledger records the 88/12 split and payouts are manual.
 - [ ] Real email delivery for password resets by adding a provider adapter in `src/lib/mail.ts`.
 - [ ] Replace demo data and the placeholder support email `support@sakuga.example`, and review the legal drafts with a lawyer.
+- [ ] Start the free Render demo from the button above and add its live link to this README.
 - [ ] Production hosting with a domain, HTTPS, persistent disk and tested backups (see `docs/DEPLOY.md`).
 - [ ] Later: subscriptions, rentals, reviews and comments, notifications, email verification, OAuth and 2FA.
 
@@ -172,7 +190,7 @@ Sakuga is a complete demo of the product, but it is not ready to take real money
 - **No automated payouts.** Earnings show each sale, the 12% fee and the 88% share. Sending money to creators is manual and not built.
 - **Mail is log-only.** Password-reset links are written to the server log, not sent by email.
 - **Legal drafts need review.** Terms, Privacy, Creator Agreement and Takedown are templates. Replace `support@sakuga.example` before launch.
-- **Single server.** SQLite, local uploads and rate limits assume one Node.js server with a persistent disk. Not for serverless hosting.
+- **Single server.** SQLite, local uploads and rate limits assume one Node.js server with a persistent disk. Not for serverless hosting. The free Render demo works without a disk because it re-seeds on every start; do not use it for real data.
 - **Simple analytics.** Views and watch time are first-party counts with no bot filtering. Bunny Stream playback is not instrumented.
 - **No monitoring service.** Health checks and JSON logs only.
 

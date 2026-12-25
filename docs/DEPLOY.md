@@ -32,6 +32,8 @@ NODE_ENV=production
 PORT=3000
 NEXT_PUBLIC_SITE_URL=https://sakuga.example.com
 ALLOWED_ORIGINS=https://sakuga.example.com
+# Leave empty for a real site. Set to true only for a public demo; it adds the demo banner.
+DEMO_MODE=
 DATABASE_PATH=/srv/sakuga/data/sakuga.db
 # Use the real owner email(s); this account gets /admin access.
 ADMIN_EMAILS=owner@example.com
@@ -237,7 +239,30 @@ curl -s  https://sakuga.example.com/sitemap.xml | head -c 400
 - Creator analytics count a view when playback starts and watch time only while the player is playing. Bot traffic or repeated plays are not filtered beyond that; review the numbers before using them for payouts or reporting.
 - Replace the placeholder support email `support@sakuga.example` (in `src/lib/site.ts`, `/contact`, legal pages, and `MAIL_REPLY_TO`) and have counsel review the legal pages before taking real payments.
 
-## 12. Health, logs, SEO, and contact
+## 12. Free demo on Render
+
+For a public demo that needs no keys, use the Render Blueprint in [`render.yaml`](../render.yaml). Click **Deploy to Render**:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/mohammadHarrisBin/sakuga)
+
+The Blueprint creates one free Node web service named `sakuga` (branch `main`, region `oregon`):
+
+- Build: `npm ci && npm run build`
+- Start: `npm run seed && npm start` (`start` listens on `$PORT`)
+- Health check: `/api/health`
+- Env: `NODE_VERSION=22`, `DEMO_MODE=true`, `VIDEO_STORAGE=local`, `MAIL_PROVIDER=log`, `PAYOUTS_ENABLED=false`
+
+How the demo behaves:
+
+- **It says it is a demo.** `DEMO_MODE=true` shows a banner on every page: the site is a demo, all data is sample data, and payments are simulated. Checkout also stays in test mode because no Stripe keys exist.
+- **Demo data at every start.** `npm run seed` creates the schema and demo data when the database is empty, then `npm start` serves the site.
+- **Nothing persists.** Free Render web services have an ephemeral filesystem and sleep after 15 minutes without traffic. New accounts, uploads, purchases and admin changes are lost on restart, redeploy or sleep; the demo catalog is re-seeded next time. The first request after a sleep takes about a minute.
+- **URL.** Render sets `RENDER_EXTERNAL_URL`, which the app uses for canonical links, the sitemap and Secure cookies when `NEXT_PUBLIC_SITE_URL` is empty. Set `NEXT_PUBLIC_SITE_URL` only when you use a custom domain.
+- **No secrets in the repo.** The Blueprint sets no keys. Do not add Stripe, Bunny, mail or payout keys to this free demo; add them in the Render dashboard only when you move to a paid service with a persistent disk, or use the server setup above.
+
+To start the Blueprint from the dashboard instead of the button: **New → Blueprint → connect `mohammadHarrisBin/sakuga` → branch `main` → Apply**.
+
+## 13. Health, logs, SEO, and contact
 
 - **Health check:** `curl -s https://sakuga.example.com/api/health` returns JSON with `status` (`ok`, `degraded`, or `error`), `checks.db`, `checks.storage`, and a `requestId`. It returns HTTP 503 when the database check fails. It never returns keys and does not contact Bunny or Stripe. Use it from any uptime checker you choose; no external monitoring is built in.
 - **Request IDs and error logs:** `src/proxy.ts` gives every page, server action, and API request an `x-request-id` header. Page loads and server actions also store it in the `sakuga_request_id` cookie; background prefetches and API calls do not overwrite it. API routes and server actions write one JSON line per failure to stdout/stderr (captured by journald):
